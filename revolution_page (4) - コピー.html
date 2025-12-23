@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <title>珈琲こそ芸術</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Serif JP', serif;
+      background: url("soviet_map_overlay.png") center center / cover no-repeat fixed, linear-gradient(#600000, #300000);
+      color: #fff0f0;
+      overflow-x: hidden;
+    }
+
+    header, footer {
+      background-color: #000000;
+      padding: 1rem;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(255, 0, 0, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 3rem 2rem;
+    }
+
+    .quote {
+      background-color: rgba(255, 0, 0, 0.15);
+      border-left: 5px solid #ff5555;
+      padding: 1rem;
+      margin: 2rem 0;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease-out;
+    }
+
+    .quote.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .rotating-symbol {
+      display: inline-block;
+      font-size: 2rem;
+      animation: rotate 3s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .foreign-text {
+      background-color: rgba(255, 255, 255, 0.05);
+      margin: 2rem 0;
+      padding: 1rem;
+      border-left: 5px solid #FFD700;
+    }
+
+    .foreign-text h3 {
+      margin-top: 0;
+    }
+
+    #stalin-img {
+      width: 150px;
+      display: block;
+      margin: 2rem auto;
+      border: 3px solid red;
+      border-radius: 10px;
+    }
+
+    .firework, .comet-star, .red-pulse, .glory-beam {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .firework {
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(red, transparent);
+      animation: explode 1s ease-out forwards;
+    }
+
+    .comet-star {
+      width: 8px;
+      height: 8px;
+      background: yellow;
+      box-shadow: 0 0 10px orange;
+      animation: flystar 1.2s linear forwards;
+    }
+
+    .red-pulse {
+      width: 20px;
+      height: 20px;
+      background: rgba(255,0,0,0.3);
+      animation: pulse 1.2s ease-out forwards;
+    }
+
+    .glory-beam {
+      width: 6px;
+      height: 60px;
+      background: linear-gradient(red, transparent);
+      animation: risebeam 1.5s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(10); opacity: 0; }
+    }
+
+    @keyframes flystar {
+      0% { transform: translate(0, 0); opacity: 1; }
+      100% { transform: translate(100px, -100px); opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.5); opacity: 0.8; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    @keyframes risebeam {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100px); opacity: 0; }
+    }
+
+    .revolution-button {
+      display: block;
+      margin: 2rem auto;
+      background: #ff0000;
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      padding: 1rem 2rem;
+      animation: pulseBtn 2s infinite;
+      cursor: pointer;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes shake {
+      0% { transform: translate(1px, 1px) rotate(0deg); }
+      25% { transform: translate(-1px, -2px) rotate(-1deg); }
+      50% { transform: translate(-3px, 0px) rotate(1deg); }
+      75% { transform: translate(2px, 1px) rotate(0deg); }
+      100% { transform: translate(1px, -1px) rotate(1deg); }
+    }
+
+    .image-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 4rem;
+    }
+
+    .image-wall img {
+      width: 100%;
+      height: auto;
+      border: 2px solid #ff0000;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>ジェノサイドを楽しもう！</header>
+  <main>
+    <h1> <span class="rotating-symbol">☣</span></h1>
+
+    <iframe id="anthem" src="https://scratch.mit.edu/users/osushi12345/" style="display:none;" allow="autoplay"></iframe>
+
+    <button class="revolution-button" onclick="startRevolution()">皆殺しを始めよう</button>
+
+    <img src="stalin.png" alt="馬鹿共一覧" id="stalin-img">
+
+    <div class="quote"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Karl_Marx_001.jpg" alt="橘" style="width:80px; float:left; margin-right:1em;">「俺の体はボドボドだッ‼‼」 - 橘サァン</div>
+    <div class="quote"><img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Lenin_Clipped.png" alt="ジミー" style="width:80px; float:left; margin-right:1em;">「俺たちならなんとかできたはずだ」 - ジミー</div>
+    <div class="quote"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Joseph_Stalin_1943_cropped.jpg" alt="- - -" style="width:80px; float:left; margin-right:1em;">「自滅こそ至高」 -  - - -</div>
+    <div class="quote"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Karl_Marx_001.jpg" alt="ケイワ" style="width:80px; float:left; margin-right:1em;">「ギーツッ！」 - keiwa sakurai</div>
+    <div class="quote"><img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Mao_Zedong_portrait.jpg" alt="地獄兄弟" style="width:80px; float:left; margin-right:1em;">「俺はお前以上の地獄を見てきた」 - 地獄兄弟</div>
+
+    <div class="foreign-text">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Joseph_Stalin_1943_cropped.jpg" alt="" style="width:80px; float:left; margin-right:1em; opacity:0.4; border-radius:50%;">
+  <p style="font-weight:bold; font-family: 'Noto Serif JP', serif;">"It is important for our to erase Communist Party"</p>
+  <p style="font-size: 0.95em; font-style: italic;">「ひき肉って楽しい」 - </p>
+</div>
+
+<div class="foreign-text">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Mao_Zedong_portrait.jpg" alt="毛沢東" style="width:80px; float:left; margin-right:1em; opacity:0.4; border-radius:50%;">
+  <p style="font-weight:bold; font-family: 'Noto Serif JP', serif;">“32123423657140”</p>
+  <p style="font-size: 0.95em; font-style: italic;">「革命は晩餐会ではない。」 - 毛沢東</p>
+</div>
+
+    <div class="image-wall">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Karl_Marx_001.jpg" alt="マルクス">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Lenin_Clipped.png" alt="レーニン">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Mao_Zedong_portrait.jpg" alt="毛沢東">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Joseph_Stalin_1943_cropped.jpg" alt="スターリン">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/CheHigh.jpg" alt="チェ・ゲバラ">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Flag_of_the_Soviet_Union.svg" alt="ソ連国旗">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Hammer_and_sickle_red_on_transparent.svg" alt="鎌と槌">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Marx_and_Engels.jpg" alt="マルクスとエンゲルス">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Vladimir_Lenin_%281918%29.jpg" alt="全体主義抹殺党">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Red_Army_soldiers_during_Battle_of_Stalingrad.jpg" alt="共産主義に中指を">
+</div>
+  </main>
+  <footer>© ゴミに栄光はいらない☭</footer>
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Joseph_Stalin_1943_cropped.jpg" id="stalin-follow" style="width:50px; position:fixed; top:0; left:0; pointer-events:none; opacity:0.8; z-index:9999;">
+
+  <script>
+    const quotes = document.querySelectorAll('.quote');
+    const onScroll = () => {
+      quotes.forEach(q => {
+        const rect = q.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          q.classList.add('visible');
+        }
+      });
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    setInterval(() => {
+  const types = ['firework', 'comet-star', 'red-pulse', 'glory-beam'];
+  for (let i = 0; i < 5; i++) {
+    const fx = document.createElement('div');
+    fx.className = types[Math.floor(Math.random()*types.length)];
+    fx.style.left = `${Math.random()*window.innerWidth}px`;
+    fx.style.top = `${Math.random()*window.innerHeight}px`;
+    document.body.appendChild(fx);
+    setTimeout(() => fx.remove(), 1500);
+  }
+}, 300);
+
+    function startRevolution() {
+      const iframe = document.getElementById('anthem');
+      if (iframe.src.includes('mute=1')) {
+        iframe.src = iframe.src.replace('mute=1', 'mute=0');
+      }
+      document.body.style.animation = 'shake 0.1s infinite';
+      setTimeout(() => document.body.style.animation = '', 4000);
+    }
+    const stalinCursor = document.getElementById('stalin-follow');
+  document.addEventListener('mousemove', e => {
+    stalinCursor.style.left = `${e.pageX + 10}px`;
+    stalinCursor.style.top = `${e.pageY + 10}px`;
+  });
+</script>
+</body>
+</html>
